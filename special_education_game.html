@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>في التدريب الميداني - الفصل الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #6C3EB8;
+  --primary-light: #9B6EE8;
+  --primary-dark: #4A2880;
+  --accent: #FF6B35;
+  --accent2: #00D4AA;
+  --accent3: #FFD700;
+  --gold: #F5A623;
+  --bg: #0D0A1A;
+  --bg2: #13102A;
+  --bg3: #1C1840;
+  --card: #1E1A3A;
+  --card2: #251F45;
+  --border: rgba(108,62,184,0.35);
+  --text: #E8E0FF;
+  --text2: #A89FCE;
+  --text3: #6B5F99;
+  --glow: rgba(108,62,184,0.4);
+  --glow2: rgba(0,212,170,0.3);
+  --success: #00D4AA;
+  --warning: #FF6B35;
+  --xp-color: #FFD700;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(108,62,184,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(0,212,170,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(255,107,53,0.05) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+/* STARS */
+.stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.star { position: absolute; border-radius: 50%; background: white; animation: twinkle var(--d) ease-in-out infinite var(--delay); }
+@keyframes twinkle { 0%,100%{opacity:0.1} 50%{opacity:0.8} }
+
+/* XP BAR */
+#xp-bar-container {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(13,10,26,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+.xp-label { font-size: 13px; color: var(--xp-color); font-weight: 700; white-space: nowrap; }
+.xp-track {
+  flex: 1; height: 10px; background: rgba(255,215,0,0.15);
+  border-radius: 5px; overflow: hidden;
+  border: 1px solid rgba(255,215,0,0.2);
+}
+.xp-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--gold), #fff176);
+  border-radius: 5px;
+  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 10px rgba(245,166,35,0.5);
+}
+.xp-count { font-size: 13px; color: var(--xp-color); font-weight: 700; min-width: 80px; text-align: left; }
+.level-badge {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border: 1px solid var(--primary-light);
+  padding: 4px 12px; border-radius: 20px;
+  font-size: 12px; font-weight: 700; color: white;
+  box-shadow: 0 0 12px var(--glow);
+}
+
+/* WELCOME SCREEN */
+#welcome-screen {
+  position: fixed; inset: 0; z-index: 200;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 40px 20px;
+}
+.welcome-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, rgba(108,62,184,0.3) 0%, transparent 70%);
+}
+.welcome-title {
+  font-family: 'Cairo', sans-serif;
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--primary-light), var(--accent2), var(--accent));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2; margin-bottom: 12px;
+  animation: fadeInDown 1s ease;
+}
+.welcome-subtitle {
+  font-size: clamp(15px, 3vw, 22px); color: var(--text2);
+  margin-bottom: 8px; animation: fadeInDown 1.2s ease;
+}
+.welcome-duf {
+  font-size: clamp(18px, 3.5vw, 28px);
+  color: var(--accent3);
+  font-weight: 700; margin-bottom: 30px;
+  animation: fadeInDown 1.4s ease;
+  text-shadow: 0 0 20px rgba(255,215,0,0.4);
+}
+.welcome-cards {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  justify-content: center; margin-bottom: 40px;
+  animation: fadeInUp 1.6s ease;
+}
+.welcome-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px 24px;
+  max-width: 200px; text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.welcome-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px var(--glow); }
+.welcome-card .icon { font-size: 36px; margin-bottom: 10px; display: block; }
+.welcome-card h3 { font-size: 14px; color: var(--primary-light); font-weight: 700; margin-bottom: 4px; }
+.welcome-card p { font-size: 12px; color: var(--text3); }
+.start-btn {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border: none; border-radius: 50px;
+  padding: 18px 60px; font-size: 20px; font-weight: 800;
+  color: white; cursor: pointer; font-family: 'Cairo', sans-serif;
+  box-shadow: 0 0 30px var(--glow), 0 8px 32px rgba(0,0,0,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: pulse-btn 2s ease-in-out infinite;
+  position: relative; z-index: 1;
+}
+.start-btn:hover { transform: scale(1.05); box-shadow: 0 0 50px var(--glow), 0 12px 40px rgba(0,0,0,0.5); }
+@keyframes pulse-btn { 0%,100%{box-shadow: 0 0 30px var(--glow), 0 8px 32px rgba(0,0,0,0.4)} 50%{box-shadow: 0 0 50px var(--glow), 0 8px 32px rgba(0,0,0,0.4)} }
+
+/* LEVEL HEADER */
+#level-indicator {
+  display: none; position: fixed; top: 50px; left: 0; right: 0; z-index: 90;
+  background: rgba(13,10,26,0.85); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 20px;
+  display: none; align-items: center; gap: 12px;
+}
+.level-tabs { display: flex; gap: 8px; }
+.level-tab {
+  padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text3); cursor: default; transition: all 0.3s;
+  font-family: 'Tajawal', sans-serif;
+}
+.level-tab.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 0 12px var(--glow); }
+.level-tab.completed { background: rgba(0,212,170,0.15); color: var(--accent2); border-color: rgba(0,212,170,0.3); }
+.level-tab.locked { opacity: 0.4; }
+
+/* MAIN CONTENT */
+#main-content { display: none; padding-top: 100px; position: relative; z-index: 1; }
+
+/* PHASE CONTAINERS */
+.phase { display: none; max-width: 960px; margin: 0 auto; padding: 20px; }
+.phase.active { display: block; animation: fadeIn 0.5s ease; }
+
+/* PHASE 1 - EXPLORATION */
+.phase-header {
+  text-align: center; margin-bottom: 40px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 24px; padding: 32px;
+  position: relative; overflow: hidden;
+}
+.phase-header::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(108,62,184,0.2) 0%, transparent 70%);
+}
+.phase-number {
+  display: inline-block; background: linear-gradient(135deg, var(--primary), var(--accent));
+  padding: 6px 20px; border-radius: 20px; font-size: 13px; font-weight: 700;
+  margin-bottom: 16px; letter-spacing: 2px;
+}
+.phase-title {
+  font-family: 'Cairo', sans-serif; font-size: clamp(24px, 4vw, 38px);
+  font-weight: 900; margin-bottom: 10px;
+  background: linear-gradient(135deg, var(--text), var(--primary-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.phase-desc { font-size: 15px; color: var(--text2); line-height: 1.7; }
+
+/* ACCORDION */
+.accordion { display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; }
+.acc-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.acc-item.read { border-color: rgba(0,212,170,0.4); }
+.acc-item:hover { box-shadow: 0 4px 20px var(--glow); }
+.acc-header {
+  padding: 18px 24px; cursor: pointer;
+  display: flex; align-items: center; gap: 14px;
+  user-select: none; transition: background 0.2s;
+}
+.acc-header:hover { background: rgba(255,255,255,0.03); }
+.acc-icon { font-size: 28px; flex-shrink: 0; }
+.acc-title-group { flex: 1; }
+.acc-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.acc-sub { font-size: 12px; color: var(--text3); }
+.acc-chevron { font-size: 18px; color: var(--primary-light); transition: transform 0.3s; }
+.acc-item.open .acc-chevron { transform: rotate(180deg); }
+.acc-read-badge {
+  background: rgba(0,212,170,0.15); color: var(--accent2);
+  border: 1px solid rgba(0,212,170,0.3); border-radius: 10px;
+  padding: 2px 10px; font-size: 11px; font-weight: 700; display: none;
+}
+.acc-item.read .acc-read-badge { display: inline-block; }
+.acc-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--card2);
+}
+.acc-item.open .acc-body { max-height: 3000px; }
+.acc-content { padding: 24px; line-height: 1.9; font-size: 15px; color: var(--text2); }
+.acc-content h3 { color: var(--primary-light); font-size: 17px; margin: 20px 0 10px; font-weight: 700; }
+.acc-content h4 { color: var(--accent2); font-size: 15px; margin: 14px 0 6px; font-weight: 700; }
+.acc-content p { margin-bottom: 12px; }
+.acc-content ul { padding-right: 20px; margin-bottom: 12px; }
+.acc-content ul li { margin-bottom: 6px; }
+.acc-content strong { color: var(--text); }
+.highlight-box {
+  background: rgba(108,62,184,0.12); border: 1px solid rgba(108,62,184,0.3);
+  border-radius: 12px; padding: 16px 20px; margin: 16px 0;
+}
+.highlight-box.success { background: rgba(0,212,170,0.08); border-color: rgba(0,212,170,0.25); }
+.highlight-box.warning { background: rgba(255,107,53,0.08); border-color: rgba(255,107,53,0.25); }
+.def-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+.def-card {
+  background: rgba(108,62,184,0.1); border: 1px solid rgba(108,62,184,0.2);
+  border-radius: 12px; padding: 14px;
+}
+.def-card .term { color: var(--accent3); font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.def-card .definition { color: var(--text2); font-size: 13px; line-height: 1.6; }
+.category-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.cat-tag {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 600;
+  color: var(--text2); display: flex; align-items: center; gap: 6px;
+}
+.cat-tag .dot { width: 8px; height: 8px; border-radius: 50%; }
+.mark-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(0,212,170,0.1); border: 1px solid rgba(0,212,170,0.3);
+  color: var(--accent2); padding: 8px 20px; border-radius: 20px;
+  cursor: pointer; font-size: 13px; font-weight: 700; font-family: 'Tajawal', sans-serif;
+  transition: all 0.2s; margin-top: 16px;
+}
+.mark-btn:hover { background: rgba(0,212,170,0.2); transform: scale(1.02); }
+.mark-btn:disabled { opacity: 0.5; cursor: default; }
+
+.complete-section-btn {
+  display: block; width: 100%; max-width: 500px; margin: 20px auto;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: none; border-radius: 50px; padding: 18px 40px;
+  font-size: 18px; font-weight: 800; color: white; cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  box-shadow: 0 4px 20px rgba(108,62,184,0.4);
+  transition: transform 0.2s, box-shadow 0.2s; opacity: 0.5; pointer-events: none;
+}
+.complete-section-btn.ready { opacity: 1; pointer-events: all; }
+.complete-section-btn:hover { transform: scale(1.03); box-shadow: 0 8px 30px rgba(108,62,184,0.5); }
+.complete-section-btn.ready { animation: pulse-btn 2s ease-in-out infinite; }
+
+/* PROGRESS TRACKER */
+.progress-tracker {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px 24px; margin-bottom: 24px;
+}
+.progress-tracker h4 { font-size: 14px; color: var(--text2); margin-bottom: 14px; font-weight: 600; }
+.prog-dots { display: flex; gap: 8px; flex-wrap: wrap; }
+.prog-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--text3); transition: all 0.3s;
+}
+.prog-dot.done { background: var(--success); border-color: var(--success); color: white; }
+
+/* PHASE 2 - MIND MAP */
+#mindmap-svg-container {
+  width: 100%; background: var(--card);
+  border: 1px solid var(--border); border-radius: 20px;
+  overflow: hidden; cursor: grab; position: relative;
+  height: 600px;
+}
+#mindmap-svg-container:active { cursor: grabbing; }
+#mm-svg { width: 100%; height: 100%; }
+.mm-hint { text-align: center; font-size: 13px; color: var(--text3); margin-top: 10px; }
+
+/* PHASE 3 - QUESTIONS */
+.challenge-area { }
+.q-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px;
+}
+.q-stat {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px; text-align: center;
+}
+.q-stat .num { font-size: 28px; font-weight: 800; color: var(--primary-light); }
+.q-stat .lbl { font-size: 12px; color: var(--text3); margin-top: 4px; }
+
+.q-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.q-tab-btn {
+  padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border);
+  background: var(--card); color: var(--text2); font-size: 13px; font-weight: 700;
+  cursor: pointer; font-family: 'Tajawal', sans-serif; transition: all 0.2s;
+}
+.q-tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 0 12px var(--glow); }
+
+.q-section { display: none; }
+.q-section.active { display: block; }
+
+/* MCQ Cards */
+.mcq-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; padding: 24px; margin-bottom: 16px;
+  transition: border-color 0.3s;
+}
+.mcq-card.correct { border-color: var(--success); }
+.mcq-card.wrong { border-color: rgba(255,107,53,0.5); }
+.q-number { color: var(--primary-light); font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.q-text { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 16px; line-height: 1.6; }
+.q-options { display: flex; flex-direction: column; gap: 8px; }
+.q-option {
+  padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03); cursor: pointer; font-size: 14px; color: var(--text2);
+  transition: all 0.2s; text-align: right; font-family: 'Tajawal', sans-serif;
+}
+.q-option:hover:not(:disabled) { background: rgba(108,62,184,0.15); border-color: var(--primary); }
+.q-option.correct-ans { background: rgba(0,212,170,0.15); border-color: var(--success); color: var(--success); }
+.q-option.wrong-ans { background: rgba(255,107,53,0.1); border-color: rgba(255,107,53,0.4); color: var(--accent); }
+.q-feedback { margin-top: 12px; font-size: 13px; padding: 10px 14px; border-radius: 10px; display: none; }
+.q-feedback.show { display: block; }
+.q-feedback.ok { background: rgba(0,212,170,0.1); color: var(--success); border: 1px solid rgba(0,212,170,0.2); }
+.q-feedback.no { background: rgba(255,107,53,0.1); color: var(--accent); border: 1px solid rgba(255,107,53,0.2); }
+
+/* FLIP CARDS */
+.flip-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.flip-card {
+  height: 220px; perspective: 1000px; cursor: pointer;
+}
+.flip-inner {
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+}
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back {
+  position: absolute; inset: 0;
+  border-radius: 18px; padding: 24px;
+  backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center;
+}
+.flip-front {
+  background: var(--card); border: 1px solid var(--border);
+  align-items: center; text-align: center;
+}
+.flip-front .challenge-icon { font-size: 36px; margin-bottom: 12px; }
+.flip-front .challenge-title { font-size: 15px; font-weight: 700; color: var(--primary-light); margin-bottom: 6px; }
+.flip-front .challenge-q { font-size: 14px; color: var(--text2); line-height: 1.5; }
+.flip-front .flip-hint { position: absolute; bottom: 12px; font-size: 11px; color: var(--text3); }
+.flip-back {
+  background: linear-gradient(135deg, var(--bg3), var(--card2));
+  border: 1px solid rgba(0,212,170,0.3);
+  transform: rotateY(180deg); overflow-y: auto;
+}
+.flip-back .answer-label { font-size: 11px; color: var(--accent2); font-weight: 700; margin-bottom: 8px; letter-spacing: 1px; }
+.flip-back .answer-text { font-size: 14px; color: var(--text); line-height: 1.7; }
+
+/* TREASURE BOXES */
+.treasure-grid { display: flex; flex-direction: column; gap: 14px; }
+.treasure-box {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px 24px;
+}
+.treasure-q { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+.treasure-reveal-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, rgba(245,166,35,0.2), rgba(245,166,35,0.05));
+  border: 1px solid rgba(245,166,35,0.4);
+  color: var(--gold); padding: 10px 20px; border-radius: 20px;
+  cursor: pointer; font-size: 13px; font-weight: 700;
+  font-family: 'Tajawal', sans-serif; transition: all 0.2s;
+}
+.treasure-reveal-btn:hover { background: rgba(245,166,35,0.3); transform: scale(1.02); }
+.treasure-answer {
+  margin-top: 14px; padding: 16px; border-radius: 12px;
+  background: rgba(245,166,35,0.06); border: 1px solid rgba(245,166,35,0.2);
+  font-size: 14px; color: var(--text2); line-height: 1.7;
+  display: none; animation: fadeInDown 0.4s ease;
+}
+.treasure-answer.show { display: block; }
+
+/* NOTIFICATION */
+#xp-notify {
+  position: fixed; top: 70px; right: 20px; z-index: 500;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border: 1px solid var(--primary-light);
+  border-radius: 12px; padding: 12px 20px;
+  font-size: 14px; font-weight: 700; color: white;
+  box-shadow: 0 4px 20px var(--glow);
+  transform: translateX(200px); opacity: 0;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#xp-notify.show { transform: translateX(0); opacity: 1; }
+
+/* CONFETTI */
+.confetti { position: fixed; pointer-events: none; z-index: 1000; }
+
+/* ANIMATIONS */
+@keyframes fadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeInDown { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeInDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes slideIn { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .phase { padding: 12px; }
+  .acc-header { padding: 14px 16px; }
+  .acc-content { padding: 16px; }
+  .flip-cards-grid { grid-template-columns: 1fr; }
+  .q-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+}
+
+/* COMPLETION SCREEN */
+#completion-screen {
+  display: none; position: fixed; inset: 0; z-index: 300;
+  background: rgba(13,10,26,0.97);
+  align-items: center; justify-content: center; text-align: center;
+  padding: 40px;
+}
+#completion-screen.show { display: flex; flex-direction: column; animation: fadeIn 0.5s ease; }
+.completion-trophy { font-size: 80px; margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+.completion-title { font-family: 'Cairo', sans-serif; font-size: 40px; font-weight: 900; margin-bottom: 12px; color: var(--gold); }
+.completion-subtitle { font-size: 18px; color: var(--text2); margin-bottom: 30px; }
+.completion-stats { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+.comp-stat { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 28px; }
+.comp-stat .n { font-size: 32px; font-weight: 800; color: var(--primary-light); }
+.comp-stat .l { font-size: 13px; color: var(--text3); }
+.restart-btn {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: none; border-radius: 50px; padding: 16px 50px;
+  font-size: 18px; font-weight: 800; color: white; cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  box-shadow: 0 4px 20px rgba(108,62,184,0.4);
+}
+
+.teacher-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #FFD700, #FF6B35);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  font-weight: 900; font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<!-- STARS -->
+<div class="stars" id="stars"></div>
+
+<!-- XP BAR -->
+<div id="xp-bar-container">
+  <span class="xp-label">⚡ XP</span>
+  <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
+  <span class="xp-count" id="xp-count">0 / 1000</span>
+  <span class="level-badge" id="level-badge">مستوى 1</span>
+</div>
+
+<!-- XP NOTIFICATION -->
+<div id="xp-notify">+10 XP</div>
+
+<!-- LEVEL INDICATOR -->
+<div id="level-indicator">
+  <div class="level-tabs" id="level-tabs"></div>
+</div>
+
+<!-- WELCOME SCREEN -->
+<div id="welcome-screen">
+  <div class="welcome-glow"></div>
+  <div style="position:relative;z-index:1">
+    <div style="font-size:60px;margin-bottom:16px;animation:float 3s ease-in-out infinite">🎓</div>
+    <div class="welcome-title">أهلاً وسهلاً يا نجوم المستقبل</div>
+    <div class="welcome-subtitle">دفعة 2026 — كلية التربية للطفولة المبكرة</div>
+    <div class="welcome-duf">🌟 أنتم الأمل وأنتم التغيير 🌟</div>
+    <div style="font-size:15px;color:var(--text2);margin-bottom:30px;max-width:600px">
+      الفصل الأول: <strong style="color:var(--primary-light)">التدريب الميداني</strong><br>
+      <span style="font-size:13px">أ.د/ سماح عبد الفتاح مرزوق</span>
+    </div>
+    <div class="welcome-cards">
+      <div class="welcome-card">
+        <span class="icon">🗺️</span>
+        <h3>مرحلة الاستكشاف</h3>
+        <p>شرح موسوعي تفاعلي لكل محتوى الفصل</p>
+      </div>
+      <div class="welcome-card">
+        <span class="icon">🧠</span>
+        <h3>الخريطة الذهنية</h3>
+        <p>خريطة ذهنية ديناميكية متحركة</p>
+      </div>
+      <div class="welcome-card">
+        <span class="icon">⚔️</span>
+        <h3>التحدي الكبير</h3>
+        <p>60 سؤال متنوع لاختبار فهمك</p>
+      </div>
+      <div class="welcome-card">
+        <span class="icon">🏆</span>
+        <h3>نظام XP</h3>
+        <p>اكسب نقاط الخبرة مع كل تقدم</p>
+      </div>
+    </div>
+    <button class="start-btn" onclick="startGame()">🚀 ابدأ الرحلة التعليمية</button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main-content">
+
+  <!-- PHASE 1: EXPLORATION -->
+  <div class="phase active" id="phase-1">
+    <div class="phase-header">
+      <div class="phase-number">🗺️ المرحلة الأولى</div>
+      <div class="phase-title">استكشاف التربية الخاصة</div>
+      <div class="phase-desc">اضغط على كل محور لفتح محتواه التفصيلي. اقرأ كل قسم لتحصل على نقاط XP وتفتح المراحل التالية.</div>
+    </div>
+
+    <div class="progress-tracker">
+      <h4>📊 تقدمك في القراءة</h4>
+      <div class="prog-dots" id="prog-dots"></div>
+    </div>
+
+    <div class="accordion" id="accordion"></div>
+
+    <button class="complete-section-btn" id="complete-phase-1-btn" onclick="goToPhase(2)">
+      ✅ إتمام القراءة والانتقال للخريطة الذهنية
+    </button>
+  </div>
+
+  <!-- PHASE 2: MIND MAP -->
+  <div class="phase" id="phase-2">
+    <div class="phase-header">
+      <div class="phase-number">🧠 المرحلة الثانية</div>
+      <div class="phase-title">الخريطة الذهنية التفاعلية</div>
+      <div class="phase-desc">اسحب الخريطة واستكشفها. انقر على أي عقدة لمعرفة المزيد.</div>
+    </div>
+    <div id="mindmap-svg-container">
+      <svg id="mm-svg" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <p class="mm-hint">🖱️ اسحب للتنقل • انقر على العقد للمزيد</p>
+    <button class="complete-section-btn ready" style="margin-top:24px" onclick="goToPhase(3)">
+      ⚔️ الانتقال للتحدي الكبير
+    </button>
+  </div>
+
+  <!-- PHASE 3: QUESTIONS -->
+  <div class="phase" id="phase-3">
+    <div class="phase-header">
+      <div class="phase-number">⚔️ المرحلة الثالثة</div>
+      <div class="phase-title">التحدي الكبير — 60 سؤال</div>
+      <div class="phase-desc">ثلاثة أنواع من الأسئلة. أجب وتحدَّ نفسك لتحصل على أعلى نقاط!</div>
+    </div>
+
+    <div class="q-stats">
+      <div class="q-stat"><div class="num" id="qs-correct">0</div><div class="lbl">إجابات صحيحة</div></div>
+      <div class="q-stat"><div class="num" id="qs-total">0</div><div class="lbl">تم الإجابة</div></div>
+      <div class="q-stat"><div class="num" id="qs-xp">0</div><div class="lbl">XP مكتسبة</div></div>
+    </div>
+
+    <div class="q-tabs">
+      <button class="q-tab-btn active" onclick="showQSection('mcq')">🎯 اختيار من متعدد (30)</button>
+      <button class="q-tab-btn" onclick="showQSection('essay')">📝 مقالية - بطاقات التحدي (15)</button>
+      <button class="q-tab-btn" onclick="showQSection('treasure')">💰 صناديق الكنز (15)</button>
+    </div>
+
+    <div class="q-section active" id="q-mcq"></div>
+    <div class="q-section" id="q-essay"></div>
+    <div class="q-section" id="q-treasure"></div>
+
+    <button class="complete-section-btn ready" style="margin-top:30px" onclick="showCompletion()">
+      🏆 عرض النتيجة النهائية
+    </button>
+  </div>
+</div>
+
+<!-- COMPLETION -->
+<div id="completion-screen">
+  <div class="completion-trophy">🏆</div>
+  <div class="completion-title">أنت بطل التعلم!</div>
+  <div class="completion-subtitle">لقد أتممت الفصل الأول بنجاح 🎉</div>
+  <div class="completion-stats">
+    <div class="comp-stat"><div class="n" id="final-xp">0</div><div class="l">نقطة XP</div></div>
+    <div class="comp-stat"><div class="n" id="final-correct">0</div><div class="l">إجابة صحيحة</div></div>
+    <div class="comp-stat"><div class="n" id="final-level">1</div><div class="l">مستوى وصلت</div></div>
+  </div>
+  <button class="restart-btn" onclick="location.reload()">🔄 ابدأ من جديد</button>
+</div>
+
+<script>
+// ============================================================
+// STARS
+// ============================================================
+(function(){
+  const c = document.getElementById('stars');
+  for(let i=0;i<80;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random()*2+1;
+    s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:${Math.random()*4}s`;
+    c.appendChild(s);
+  }
+})();
+
+// ============================================================
+// XP SYSTEM
+// ============================================================
+let xp = 0, level = 1;
+const XP_PER_LEVEL = 150;
+function addXP(amount, label='') {
+  xp += amount;
+  const newLevel = Math.floor(xp / XP_PER_LEVEL) + 1;
+  if(newLevel > level) { level = newLevel; document.getElementById('level-badge').textContent = 'مستوى ' + level; }
+  document.getElementById('xp-count').textContent = xp + ' / ' + (level * XP_PER_LEVEL);
+  const pct = ((xp % XP_PER_LEVEL) / XP_PER_LEVEL) * 100;
+  document.getElementById('xp-fill').style.width = Math.min(pct, 100) + '%';
+  showXpNotify('+' + amount + ' XP ' + (label||''));
+  document.getElementById('qs-xp').textContent = xp;
+}
+function showXpNotify(msg) {
+  const n = document.getElementById('xp-notify');
+  n.textContent = msg;
+  n.classList.add('show');
+  clearTimeout(n._t);
+  n._t = setTimeout(() => n.classList.remove('show'), 2000);
+}
+
+// ============================================================
+// GAME STATE
+// ============================================================
+let readSections = new Set();
+let currentPhase = 1;
+let correctAnswers = 0, totalAnswered = 0;
+
+function startGame() {
+  document.getElementById('welcome-screen').style.display = 'none';
+  document.getElementById('main-content').style.display = 'block';
+  const li = document.getElementById('level-indicator');
+  li.style.display = 'flex';
+  buildLevelTabs();
+  buildAccordion();
+  buildMindMap();
+  buildQuestions();
+  buildProgDots();
+}
+
+function buildLevelTabs() {
+  const phases = [
+    {n:1, label:'🗺️ الاستكشاف', id:'phase-1'},
+    {n:2, label:'🧠 الخريطة الذهنية', id:'phase-2'},
+    {n:3, label:'⚔️ التحدي الكبير', id:'phase-3'},
+  ];
+  const container = document.getElementById('level-tabs');
+  phases.forEach((p,i) => {
+    const btn = document.createElement('div');
+    btn.className = 'level-tab' + (i===0?' active':' locked');
+    btn.textContent = p.label;
+    btn.id = 'ltab-' + p.n;
+    container.appendChild(btn);
+  });
+}
+
+function goToPhase(n) {
+  document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+  document.getElementById('phase-' + n).classList.add('active');
+  document.querySelectorAll('.level-tab').forEach(t => t.classList.remove('active'));
+  const tab = document.getElementById('ltab-' + n);
+  if(tab) { tab.classList.remove('locked'); tab.classList.add('active'); }
+  currentPhase = n;
+  window.scrollTo({top:0, behavior:'smooth'});
+  addXP(20, '🎯 مرحلة جديدة!');
+}
+
+// ============================================================
+// ACCORDION DATA
+// ============================================================
+const sections = [
+  {
+    icon:'📖', title:'مقدمة التربية الخاصة', sub:'الرسالة السامية للتعليم',
+    content: `
+      <p><strong>التعليم مهنة سامية ورسالة مقدسة</strong>، وقبل أن تكون مهنةً فهي رسالة تقترب من رسالة الأنبياء والرسل. تعتبر مهنة التعليم مهنةً أساسية في تقدم الأمم.</p>
+      <div class="highlight-box">
+        <h3>🌟 أهمية التربية الخاصة</h3>
+        <p>تكمن أهمية التربية الخاصة فيما تمثله من قاعدة أساسية لتربية وتعليم وإعداد الأطفال ذوي الاحتياجات الخاصة. ساعدت الثورة الهائلة في المعلومات والإلكترونيات والحاسبات والاتصالات في ظهور أساليب جديدة في التعليم لذوي الاحتياجات الخاصة.</p>
+      </div>
+      <p>لقد <strong>تزايدت الرؤى الإيجابية</strong> للأطفال ذوي الاحتياجات الخاصة عبر العصور في جميع أنحاء العالم، مما دفع التربية إلى البحث عن وظيفة جديدة مخالفة لما تقدمه للأطفال العاديين.</p>
+      <p>تطورت وظيفة التربية من تخصيص فصول منفصلة إلى تخصيص مدارس بأكملها لرعاية الفئات المختلفة كالمكفوفين والصم والمعاقين ذهنياً.</p>
+      <div class="highlight-box warning">
+        <h4>⚠️ مفهوم مهم</h4>
+        <p>التربية الخاصة لا تهتم فقط بالمقررات الدراسية، بل تهتم بكل مكونات المنهج التربوي بمفهومه الشامل: الكتب والمراجع والوسائل التعليمية والأنشطة المدرسية وأساليب التقويم وأساليب التدريس والتوجيه والإرشاد النفسي والاجتماعي.</p>
+      </div>
+    `
+  },
+  {
+    icon:'🔍', title:'مفهوم التربية الخاصة', sub:'التعريف والتأكيدات الجوهرية',
+    content: `
+      <h3>📌 التعريف الرسمي</h3>
+      <p>تُعرَّف التربية الخاصة بأنها <strong>نمط من الخدمات والبرامج التربوية</strong> تتضمن تعديلات خاصة في المناهج أو الوسائل أو طرق التعليم، استجابةً للحاجات الخاصة لمجموع الأطفال الذين لا يستطيعون مسايرة متطلبات برامج التربية العادية.</p>
+      <div class="highlight-box success">
+        <h4>✅ ماذا تؤكد التربية الخاصة؟</h4>
+        <ul>
+          <li>ضرورة الاهتمام بذوي الاحتياجات الخاصة</li>
+          <li>تكييف المناهج وطرق التدريس الخاصة بهم</li>
+          <li>دمجهم مع الأطفال العاديين في فصول التعليم العام</li>
+          <li>تقديم الدعم العلمي المكثف لمعلمي التربية الخاصة ومعلمي التعليم العام</li>
+          <li>تنفيذ استراتيجيات التعليم للموهوبين وذوي الإعاقات</li>
+        </ul>
+      </div>
+      <p>تقدم خدمات التربية الخاصة <strong>لجميع فئات الطلاب</strong> الذين يواجهون صعوبات تؤثر سلباً على قدرتهم على التعلم، كما تتضمن أيضاً المتعلمين ذوي القدرات والمواهب المتميزة.</p>
+      <div class="highlight-box">
+        <h4>💡 وقد شهد العقد الحالي</h4>
+        <p>تطوراً هائلاً في الاهتمام بالإعاقة، لأن الاستجابة الفعالة لمشكلة الإعاقة يجب أن تتصف بالشمولية، مع التركيز على برامج الوقاية المبكرة لتقليل حدوث الإعاقة.</p>
+      </div>
+    `
+  },
+  {
+    icon:'📋', title:'فئات التربية الخاصة', sub:'تسع فئات رئيسية مع تعريفاتها',
+    content: `
+      <h3>🗂️ الفئات الرئيسية للمتعلمين في التربية الخاصة</h3>
+      <div class="category-tags">
+        <span class="cat-tag"><span class="dot" style="background:#FFD700"></span>الموهبة والتفوق</span>
+        <span class="cat-tag"><span class="dot" style="background:#9B6EE8"></span>الإعاقة العقلية</span>
+        <span class="cat-tag"><span class="dot" style="background:#00D4AA"></span>الإعاقة السمعية</span>
+        <span class="cat-tag"><span class="dot" style="background:#FF6B35"></span>الإعاقة البصرية</span>
+        <span class="cat-tag"><span class="dot" style="background:#E91E63"></span>الإعاقة الحركية</span>
+        <span class="cat-tag"><span class="dot" style="background:#3F51B5"></span>الإعاقة الانفعالية</span>
+        <span class="cat-tag"><span class="dot" style="background:#009688"></span>التوحد</span>
+        <span class="cat-tag"><span class="dot" style="background:#FF9800"></span>صعوبات التعلم</span>
+        <span class="cat-tag"><span class="dot" style="background:#795548"></span>اضطرابات النطق واللغة</span>
+      </div>
+      <div class="def-grid">
+        <div class="def-card">
+          <div class="term">⭐ الموهبة والتفوق (Talent & Giftedness)</div>
+          <div class="definition">الموهوب والمتفوق هو الذي لديه قدرة بارزة ومتميزة عن أقرانه في مجال أو أكثر من مجالات الذكاء أو التفكير الإبداعي أو التحصيل الدراسي أو المهارات والقدرات الخاصة.</div>
+        </div>
+        <div class="def-card">
+          <div class="term">🧠 الإعاقة العقلية (Mental Handicap)</div>
+          <div class="definition">حالة تشير إلى جوانب قصور ملموسة في الأداء الوظيفي الحالي، بأداء عقلي دون المتوسط (75 درجة ذكاء فما دون) مع قصور في مجالين أو أكثر من المهارات التكيفية.</div>
+        </div>
+        <div class="def-card">
+          <div class="term">👂 الإعاقة السمعية (Hearing Impairment)</div>
+          <div class="definition">تشمل الصمم والضعف السمعي. الأصم: لا يستطيع معالجة المعلومات اللغوية عبر السمع حتى مع السماعات. ضعيف السمع: لديه بقايا سمعية تساعده مع السماعة الطبية.</div>
+        </div>
+        <div class="def-card">
+          <div class="term">👁️ الإعاقة البصرية (Visual Impairment)</div>
+          <div class="definition">الكفيف: تقل حدة إبصاره بأقوى العينين بعد التصحيح عن 6/60 متراً (20/200 قدم)، أو يقل مجاله البصري عن زاوية مقدارها 20 درجة.</div>
+        </div>
+        <div class="def-card">
+          <div class="term">🦽 الإعاقة الحركية (Physical Impairment)</div>
+          <div class="definition">أطفال يتشكل لديهم عائق يحرمهم من القدرة على القيام بوظائفهم الجسمية والحركية بشكل عادي، مما يستدعي توفير خدمات متخصصة تمكنهم من التعلم.</div>
+        </div>
+        <div class="def-card">
+          <div class="term">💭 الإعاقة الانفعالية (Emotional Impairment)</div>
+          <div class="definition">الطفل الذي يظهر سلوكاً مؤذياً وضاراً بحيث يؤثر على تحصيله الأكاديمي أو على تحصيل أقرانه، بالإضافة إلى التأثير على الآخرين.</div>
+        </div>
+        <div class="def-card">
+          <div class="term">🧩 التوحد (Autism)</div>
+          <div class="definition">تظهر لديه مظاهر أساسية قبل سن 36 شهراً: إخفاق في تنمية القدرة على الكلام، انطواء وانعزال، عدم القدرة على تكوين علاقات واقعية، سلوكيات نمطية غير هادفة متكررة.</div>
+        </div>
+        <div class="def-card">
+          <div class="term">📚 صعوبات التعلم (Learning Disabilities)</div>
+          <div class="definition">اضطرابات في عملية أو أكثر من العمليات النفسية الأساسية كفهم اللغة المكتوبة أو المنطوقة، تبدو في اضطرابات السمع والتفكير والكلام والقراءة والتهجئة والحساب.</div>
+        </div>
+        <div class="def-card">
+          <div class="term">🗣️ اضطرابات النطق واللغة (Speech & Language Disorders)</div>
+          <div class="definition">اضطراب ملحوظ في النطق أو الصوت أو الطلاقة الكلامية، أو تأخر لغوي أو عدم تطور اللغة التعبيرية أو الاستيعابية، مما يجعل الطفل بحاجة إلى برامج علاجية أو تربوية خاصة.</div>
+        </div>
+      </div>
+    `
+  },
+  {
+    icon:'📝', title:'مصطلحات التربية الخاصة', sub:'الضعف والعجز والإعاقة والحالات الخاصة',
+    content: `
+      <h3>🔤 المصطلحات الجوهرية</h3>
+      <div class="def-grid">
+        <div class="def-card">
+          <div class="term">الضعف (Impairment)</div>
+          <div class="definition">مصطلح يشير إلى محدودية الوظيفة، وبخاصة الحالات التي تُعزى للعجز الحسي كالضعف السمعي أو الضعف البصري.</div>
+        </div>
+        <div class="def-card">
+          <div class="term">العجز (Disability)</div>
+          <div class="definition">يشير إلى تشوه جسدي أو مشكلة خطيرة في التعلم أو التكيف الاجتماعي نتيجة وجود الضعف. غالباً ما يُستخدم للإشارة إلى الصعوبات الجسمية.</div>
+        </div>
+        <div class="def-card">
+          <div class="term">الإعاقة (Handicap)</div>
+          <div class="definition">يُستخدم للإشارة إلى المشكلات في التعلم أو السلوك الاجتماعي. نقول: اضطراب لغوي أو اضطراب تعلمي.</div>
+        </div>
+        <div class="def-card">
+          <div class="term">الحالات الخاصة (Exceptionalities)</div>
+          <div class="definition">مصطلح أوسع من السابقة، لا يقتصر على المعوقين بل يشمل أيضاً الذين يكون أداؤهم أحسن من الآخرين — أي الموهوبين والمتفوقين.</div>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <h4>💡 ملاحظة هامة</h4>
+        <p>الحالات الخاصة (Exceptionalities) هو المصطلح الأشمل، إذ يضم الطرفين: من أداؤهم أدنى من المعتاد (المعوقون) ومن أداؤهم أعلى من المعتاد (الموهوبون والمتفوقون).</p>
+      </div>
+    `
+  },
+  {
+    icon:'🎯', title:'أهداف التربية الخاصة', sub:'الأهداف التفصيلية والعامة',
+    content: `
+      <h3>🎯 الأهداف التفصيلية للتربية الخاصة</h3>
+      <ul>
+        <li><strong>الهدف 1:</strong> تهيئة الطفل المعاق لتقبل حالته والرضا عنها، وتهيئة المجتمع المحيط به ليراه عضواً فاعلاً له حقوق وعليه واجبات.</li>
+        <li><strong>الهدف 2:</strong> مساعدة المعوقين على النمو المتكامل في النواحي الجسمية والعقلية والوجدانية إلى أقصى حد تصل إليه قدراتهم.</li>
+        <li><strong>الهدف 3:</strong> تجنب اضطرابات النمو والسلوك التي تحدثها الإعاقة، والوصول إلى تحقيق تربية استقلالية للمعاق.</li>
+        <li><strong>الهدف 4:</strong> التأهيل التربوي للمعاق بإتاحة الفرصة أمامه لتعلم أساسيات المعرفة (كتابة، حساب، قراءة).</li>
+        <li><strong>الهدف 5:</strong> التعرف إلى الأطفال غير العاديين من خلال أدوات القياس والتشخيص المناسبة لكل فئة.</li>
+        <li><strong>الهدف 6:</strong> إعداد البرامج التعليمية لكل فئة من فئات التربية الخاصة.</li>
+        <li><strong>الهدف 7:</strong> إعداد طرائق التدريس لكل فئة لتنفيذ وتحقيق أهداف البرامج التربوية على أساس الخطة التربوية الفردية.</li>
+        <li><strong>الهدف 8:</strong> إعداد الوسائل التعليمية والتكنولوجية الخاصة بكل فئة.</li>
+        <li><strong>الهدف 9:</strong> إعداد برامج الوقاية من الإعاقة والعمل على تقليل حدوثها.</li>
+        <li><strong>الهدف 10:</strong> مراعاة الفروق الفردية بين الأطفال وتوجيههم حسب قدراتهم واستعداداتهم وميولهم.</li>
+        <li><strong>الهدف 11:</strong> تهيئة وسائل البحث العلمي للاستفادة من قدرات الموهوبين.</li>
+        <li><strong>الهدف 12:</strong> تأكيد كرامة الفرد وتوفير الفرص المناسبة لتنمية قدراته للمساهمة في نهضة الأمة.</li>
+      </ul>
+      <h3>🌍 الأهداف العامة للتربية الخاصة</h3>
+      <div class="def-grid">
+        <div class="def-card">
+          <div class="term">1. الاستقلالية</div>
+          <div class="definition">الوصول إلى الوضعية التي يصل إليها الفرد فتجعله قادراً على تلبية حاجياته ورغباته بمفرده، مع الاستغناء عن المساعدة الاجتماعية.</div>
+        </div>
+        <div class="def-card">
+          <div class="term">2. التواصل</div>
+          <div class="definition">العمل على الوصول إلى التحكم في عملية التواصل سواء بشكلها اللفظي أو الرمزي بما يتماشى وطبيعة العلاقة.</div>
+        </div>
+        <div class="def-card">
+          <div class="term">3. الاندماج الاجتماعي</div>
+          <div class="definition">الوصول بالشخص المعوق للمشاركة في الحياة الاجتماعية والتكيف معها بكل متطلباتها، وبالتالي تحقيق إنسانيته الاجتماعية.</div>
+        </div>
+      </div>
+    `
+  },
+  {
+    icon:'👩‍🏫', title:'معلم التربية الخاصة — الدور والسمات', sub:'صفات ومواصفات المعلم الفعّال',
+    content: `
+      <h3>👩‍🏫 دور معلم التربية الخاصة</h3>
+      <p>يقوم المعلم بلعب دور مهم وبارز في تنمية الأطفال. يمثل المعلم نموذجاً ملهماً ومشجعاً للطفل العادي. بالنسبة للأطفال ذوي الاحتياجات الخاصة الذين يتعاملون مع تحديات واحتياجات متنوعة وخاصة، فإن معلم التربية الخاصة يكون صاحب دور مختلف ويجب أن تتوفر فيه صفات إضافية.</p>
+      <div class="highlight-box">
+        <p>دور معلم التربية الخاصة: الأخذ بيد الطفل تجاه الطريق الصحيح، ليستطيع التعايش وممارسة حياة طبيعية وسط المجتمع. يجب أن يكون ذا تأهيل عالٍ وحاصلاً على درجة متقدمة.</p>
+      </div>
+      <h3>🌟 السمات الأساسية لمعلم التربية الخاصة</h3>
+      <div class="def-grid">
+        <div class="def-card"><div class="term">📁 التنظيم</div><div class="definition">استخدام مجلدات وسلال منسقة بالألوان، وضع علامات على المناطق المهمة في الفصل، تخصيص دفتر اتصالات لكل طفل.</div></div>
+        <div class="def-card"><div class="term">💡 الإبداع</div><div class="definition">تكييف الدروس بوسائل إبداعية للتركيز على نقاط القوة في التعلم لكل طفل. تدريس نفس المادة بأكثر من طريقة مختلفة.</div></div>
+        <div class="def-card"><div class="term">🔮 البديهة</div><div class="definition">امتلاك مهارات بديهية لاستشعار المشكلات الكامنة وراء سلوك الطفل، ومساعدتهم عند حدوث مواقف معينة.</div></div>
+        <div class="def-card"><div class="term">😌 الهدوء</div><div class="definition">طبيعة هادئة في المظهر والتصرفات لتقليل مستوى التوتر في الفصل الدراسي وخلق بيئة آمنة.</div></div>
+        <div class="def-card"><div class="term">🔬 الاهتمام بالتفاصيل</div><div class="definition">تقييم الطلاب باستمرار من خلال الأساليب الرسمية وغير الرسمية، حيث تحدث التفاصيل الفرق بين معلم وآخر.</div></div>
+        <div class="def-card"><div class="term">⏰ الالتزام بجدول زمني</div><div class="definition">اتباع الروتين اليومي في الفصل الدراسي لخلق توقعات تساعد الأطفال على الهدوء والانتظام.</div></div>
+        <div class="def-card"><div class="term">🔄 القدرة على التكيف</div><div class="definition">مرونة عالية لمواجهة ما قد يحدث في الفصل، والحفاظ على النظام مع القدرة على التكيف مع كل موقف.</div></div>
+        <div class="def-card"><div class="term">😄 الحس الفكاهي</div><div class="definition">الحس الفكاهي الجيد يساعد في تحويل جو الفصل إلى أكثر بهجة، مما يجعل الطفل يقضي وقتاً أكثر متعة.</div></div>
+      </div>
+      <h3>🤝 سمات إضافية</h3>
+      <ul>
+        <li><strong>التعاون:</strong> مع معلمي الفصل والإداريين وأولياء الأمر لتطوير بيئات التعلم الداعمة.</li>
+        <li><strong>مهارات التواصل:</strong> الدفاع عن احتياجات الطلاب والموارد لمساعدتهم على تحقيق إمكاناتهم.</li>
+        <li><strong>التعاطف:</strong> معاملة الطفل بالاحترام والحب لتعليمه تقدير نفسه.</li>
+        <li><strong>القدرة على الاستماع والإصغاء:</strong> يتكون لدى الطفل الشعور بالتقدير والثقة.</li>
+        <li><strong>الصبر:</strong> سمة تميز المعلم بشكل عام ومعلم التربية الخاصة بشكل خاص.</li>
+      </ul>
+    `
+  },
+  {
+    icon:'🏅', title:'مواصفات وخصائص معلم التربية الخاصة', sub:'الأخلاقية والأكاديمية والمهنية',
+    content: `
+      <h3>🌟 أولاً: الخصائص الأخلاقية</h3>
+      <ul>
+        <li>القيام بواجباته بإخلاص وأمانة.</li>
+        <li>الدقة في العمل والصدق.</li>
+        <li>ألا يميز بين الطلاب على أي أساس كان.</li>
+        <li>عدم إفشاء أسرار الطلاب.</li>
+        <li>التعامل مع أولياء الأمور بأمانة.</li>
+        <li>احترام الطلاب وآرائهم ومعاملتهم بكل تقدير.</li>
+        <li>إبداء الاهتمام لكل ما يقوم به الطلاب من سلوكيات وتقويم غير الصحيح منها بالطريقة المناسبة.</li>
+      </ul>
+      <h3>📚 ثانياً: الخصائص الأكاديمية</h3>
+      <ul>
+        <li>أن يكون لديه نظرية كافية حول المقاييس النفسية.</li>
+        <li>خبرة عملية كافية في تطبيق الاختبارات المختلفة.</li>
+        <li>القدرة على تفسير نتائج الاختبار.</li>
+        <li>القدرة على تفسير السلوك الصادر عن المفحوص (هل من ظروف بيئية أم إعاقة؟)</li>
+        <li>مهارات التشخيص: النظرة التشخيصية، الاستماع التشخيصي، الأسئلة التشخيصية.</li>
+        <li>استخدام استراتيجيات تعتمد على مختلف الحواس.</li>
+        <li>الاعتماد على التكرار زيادة على الحد اللازم للتعلم.</li>
+        <li>تقديم النماذج الحية والملموسة عند التعلم.</li>
+        <li>مراعاة الفروق الفردية بين المتعلمين.</li>
+        <li>تقسيم أوقات التعلم إلى فترات بينها أوقات للراحة واللعب والمتعة.</li>
+        <li>تنويع طرائق التدريس وخاصة التي تعتمد على حواس البصر واللمس والتذوق.</li>
+        <li>يعلم أن الطالب هو فرد وليس حالة صحية.</li>
+        <li>يسعى أولاً إلى فهم الطالب كشخص.</li>
+        <li>ترتيب الغرفة بحيث يمكن للجميع التحرك بسهولة.</li>
+      </ul>
+      <div class="highlight-box warning">
+        <h4>⚡ مهارات التشخيص الثلاث</h4>
+        <ul>
+          <li><strong>النظرة التشخيصية:</strong> معرفة حالة الطفل من خلال الملاحظات العملية.</li>
+          <li><strong>الاستماع التشخيصي:</strong> تحليل ما يسمعه من الطفل أو المحيطين به.</li>
+          <li><strong>الأسئلة التشخيصية:</strong> اختيار الأسئلة المناسبة الموجهة للطفل أو الوالدين.</li>
+        </ul>
+      </div>
+    `
+  }
+];
+
+// ============================================================
+// BUILD ACCORDION
+// ============================================================
+function buildAccordion() {
+  const container = document.getElementById('accordion');
+  sections.forEach((s, i) => {
+    const item = document.createElement('div');
+    item.className = 'acc-item';
+    item.id = 'acc-' + i;
+    item.innerHTML = `
+      <div class="acc-header" onclick="toggleAcc(${i})">
+        <span class="acc-icon">${s.icon}</span>
+        <div class="acc-title-group">
+          <div class="acc-title">${s.title}</div>
+          <div class="acc-sub">${s.sub}</div>
+        </div>
+        <span class="acc-read-badge">✅ مقروء</span>
+        <span class="acc-chevron">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-content">
+          ${s.content}
+          <button class="mark-btn" id="markbtn-${i}" onclick="markRead(${i})">📖 تم القراءة — اكسب 15 XP</button>
+        </div>
+      </div>
+    `;
+    container.appendChild(item);
+  });
+}
+
+function toggleAcc(i) {
+  const item = document.getElementById('acc-' + i);
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(el => el.classList.remove('open'));
+  if(!wasOpen) item.classList.add('open');
+}
+
+function markRead(i) {
+  if(readSections.has(i)) return;
+  readSections.add(i);
+  addXP(15, '📖 قراءة ممتازة!');
+  document.getElementById('acc-' + i).classList.add('read');
+  document.getElementById('markbtn-' + i).disabled = true;
+  document.getElementById('markbtn-' + i).textContent = '✅ تمت القراءة';
+  updateProgDots();
+  if(readSections.size === sections.length) {
+    document.getElementById('complete-phase-1-btn').classList.add('ready');
+  }
+}
+
+function buildProgDots() {
+  const c = document.getElementById('prog-dots');
+  sections.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'prog-dot'; d.id = 'pd-' + i;
+    d.textContent = i + 1;
+    c.appendChild(d);
+  });
+}
+function updateProgDots() {
+  readSections.forEach(i => {
+    const d = document.getElementById('pd-' + i);
+    if(d) { d.classList.add('done'); d.textContent = '✓'; }
+  });
+}
+
+// ============================================================
+// BUILD MIND MAP
+// ============================================================
+function buildMindMap() {
+  const svg = document.getElementById('mm-svg');
+  svg.innerHTML = buildMMContent();
+  makeDraggable();
+}
+
+function buildMMContent() {
+  const cx = 600, cy = 350;
+  const nodes = [
+    { x: cx, y: cy, r: 55, label: 'التربية\nالخاصة', color: '#6C3EB8', sub: '', main: true },
+    { x: cx-280, y: cy-200, r: 40, label: 'المفهوم\nوالتعريف', color: '#9B6EE8' },
+    { x: cx+280, y: cy-200, r: 40, label: 'الفئات\nالتسع', color: '#00D4AA' },
+    { x: cx-320, y: cy, r: 40, label: 'الأهداف\nالعامة', color: '#FF6B35' },
+    { x: cx+320, y: cy, r: 40, label: 'المصطلحات', color: '#FFD700' },
+    { x: cx-220, y: cy+220, r: 40, label: 'معلم ذوي\nالاحتياجات', color: '#E91E63' },
+    { x: cx+220, y: cy+220, r: 40, label: 'سمات\nالمعلم', color: '#3F51B5' },
+    { x: cx, y: cy-280, r: 34, label: 'الموهبة\nوالتفوق', color: '#009688' },
+    { x: cx-160, y: cy-270, r: 28, label: 'الإعاقة\nالعقلية', color: '#FF9800' },
+    { x: cx+160, y: cy-270, r: 28, label: 'التوحد', color: '#795548' },
+    { x: cx+400, y: cy-120, r: 28, label: 'الإعاقة\nالسمعية', color: '#9B6EE8' },
+    { x: cx+400, y: cy+120, r: 28, label: 'الإعاقة\nالبصرية', color: '#00BCD4' },
+    { x: cx-400, y: cy-120, r: 28, label: 'صعوبات\nالتعلم', color: '#8BC34A' },
+    { x: cx-400, y: cy+120, r: 28, label: 'الاستقلالية\nوالاندماج', color: '#FF5722' },
+  ];
+  const edges = [
+    [0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],
+    [2,8],[2,9],[2,10],[2,11],[3,12],[3,13],[7,8],[7,9]
+  ];
+  let lines = '';
+  edges.forEach(([a,b]) => {
+    lines += `<line x1="${nodes[a].x}" y1="${nodes[a].y}" x2="${nodes[b].x}" y2="${nodes[b].y}" stroke="rgba(108,62,184,0.35)" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+  });
+  let circles = '';
+  nodes.forEach((n, i) => {
+    const lines2 = n.label.split('\n');
+    const fontSize = n.main ? 16 : (n.r > 35 ? 13 : 11);
+    const textEls = lines2.map((l, li) => `<text x="${n.x}" y="${n.y + (li - (lines2.length-1)/2) * (fontSize+3)}" text-anchor="middle" dominant-baseline="central" fill="white" font-size="${fontSize}" font-family="Tajawal,sans-serif" font-weight="${n.main?'800':'600'}">${l}</text>`).join('');
+    circles += `
+      <g class="mm-node" style="cursor:pointer" transform-origin="${n.x} ${n.y}">
+        <circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${n.color}" opacity="0.85"/>
+        <circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="none" stroke="${n.color}" stroke-width="2" opacity="0.5"/>
+        ${textEls}
+      </g>
+    `;
+  });
+  return `<g id="mm-group">${lines}${circles}</g>`;
+}
+
+function makeDraggable() {
+  const container = document.getElementById('mindmap-svg-container');
+  const svg = document.getElementById('mm-svg');
+  const group = document.getElementById('mm-group');
+  let dragging = false, startX, startY, tx = 0, ty = 0, scale = 1;
+  container.addEventListener('mousedown', e => { dragging=true; startX=e.clientX-tx; startY=e.clientY-ty; });
+  container.addEventListener('mousemove', e => {
+    if(!dragging) return;
+    tx = e.clientX-startX; ty = e.clientY-startY;
+    group.setAttribute('transform', `translate(${tx},${ty}) scale(${scale})`);
+  });
+  container.addEventListener('mouseup', () => dragging=false);
+  container.addEventListener('mouseleave', () => dragging=false);
+  container.addEventListener('wheel', e => {
+    e.preventDefault();
+    scale = Math.max(0.5, Math.min(2, scale - e.deltaY*0.001));
+    group.setAttribute('transform', `translate(${tx},${ty}) scale(${scale})`);
+  }, {passive:false});
+  // Touch
+  let lastTouch;
+  container.addEventListener('touchstart', e => { lastTouch=e.touches[0]; dragging=true; startX=lastTouch.clientX-tx; startY=lastTouch.clientY-ty; });
+  container.addEventListener('touchmove', e => {
+    if(!dragging) return; e.preventDefault();
+    tx=e.touches[0].clientX-startX; ty=e.touches[0].clientY-startY;
+    group.setAttribute('transform', `translate(${tx},${ty}) scale(${scale})`);
+  }, {passive:false});
+  container.addEventListener('touchend', () => dragging=false);
+}
+
+// ============================================================
+// BUILD QUESTIONS
+// ============================================================
+const mcqData = [
+  {q:'ما التعريف الصحيح للتربية الخاصة؟', opts:['نمط من الخدمات والبرامج التربوية التي تتضمن تعديلات خاصة في المناهج أو الوسائل أو طرق التعليم','مجرد مقررات دراسية للأطفال المعوقين','مدارس مستقلة للأطفال ذوي الإعاقات فقط','برنامج خاص بالطلاب الموهوبين فقط'], ans:0, exp:'التربية الخاصة نمط من الخدمات والبرامج التي تشمل تعديلات في المناهج والوسائل وطرق التعليم.'},
+  {q:'كم عدد فئات التربية الخاصة الرئيسية؟', opts:['6','7','8','9'], ans:3, exp:'هناك 9 فئات رئيسية: الموهبة، الإعاقة العقلية، السمعية، البصرية، الحركية، الانفعالية، التوحد، صعوبات التعلم، اضطرابات النطق.'},
+  {q:'الطفل الذي درجة ذكائه أقل من 75 ويعاني من قصور في مهارتين تكيفيتين أو أكثر ينتمي إلى فئة:', opts:['الإعاقة الانفعالية','الإعاقة العقلية','صعوبات التعلم','التوحد'], ans:1, exp:'الإعاقة العقلية تتميز بأداء عقلي دون المتوسط (75 درجة فما دون) مع قصور في مجالين أو أكثر من المهارات التكيفية.'},
+  {q:'الكفيف هو من تقل حدة إبصاره بعد التصحيح عن:', opts:['6/30 متراً','6/60 متراً','20/100 قدم','6/50 متراً'], ans:1, exp:'الكفيف هو من تقل حدة إبصاره بأقوى العينين بعد التصحيح عن 6/60 متراً (20/200 قدم).'},
+  {q:'المصطلح الأوسع في التربية الخاصة الذي يشمل الموهوبين أيضاً هو:', opts:['العجز','الإعاقة','الحالات الخاصة','الضعف'], ans:2, exp:'الحالات الخاصة (Exceptionalities) هو الأوسع لأنه يشمل من أداؤهم أدنى من المعتاد وأيضاً من أداؤهم أعلى (الموهوبون).'},
+  {q:'ما أول هدف من أهداف التربية الخاصة العامة؟', opts:['التواصل','الاندماج الاجتماعي','الاستقلالية','التأهيل الأكاديمي'], ans:2, exp:'الاستقلالية هي أول الأهداف العامة، وتعني الوضعية التي يصل إليها الفرد لتلبية احتياجاته بمفرده.'},
+  {q:'التوحد تظهر مظاهره الأساسية قبل سن:', opts:['12 شهراً','24 شهراً','36 شهراً','48 شهراً'], ans:2, exp:'الطفل التوحدي تظهر لديه المظاهر الأساسية قبل سن 36 شهراً.'},
+  {q:'أيٌّ من الآتي من سمات معلم التربية الخاصة؟', opts:['الشدة مع الطلاب','الحس الفكاهي الجيد','التفريق بين الطلاب','الاعتماد على التلقين فقط'], ans:1, exp:'الحس الفكاهي يساعد المعلم على تحويل جو الفصل إلى أكثر بهجة ومتعة.'},
+  {q:'ضعيف السمع هو من:', opts:['لا يسمع شيئاً','لديه بقايا سمعية يستطيع معالجة المعلومات اللغوية باستخدام السماعة','فقد سمعه كلياً','يعاني من مشكلة في النطق فقط'], ans:1, exp:'ضعيف السمع لديه بقايا سمعية يستطيع من خلالها معالجة المعلومات اللغوية باستخدام السماعة الطبية.'},
+  {q:'صعوبات التعلم لا تعود إلى:', opts:['اضطرابات القراءة','الإعاقة العقلية أو السمعية أو البصرية','اضطرابات الكلام','اضطرابات التهجئة'], ans:1, exp:'صعوبات التعلم لا تُعزى إلى الإعاقة العقلية أو السمعية أو البصرية أو غيرها من الإعاقات.'},
+  {q:'أيٌّ من الخصائص الأخلاقية لمعلم التربية الخاصة؟', opts:['التمييز بين الطلاب حسب قدراتهم','إفشاء أسرار الطلاب بين المعلمين','القيام بواجباته بإخلاص وأمانة','تجاهل ولياء الأمور'], ans:2, exp:'من أبرز الخصائص الأخلاقية: القيام بالواجبات بإخلاص وأمانة والدقة في العمل والصدق.'},
+  {q:'الاندماج الاجتماعي كهدف للتربية الخاصة يعني:', opts:['عزل المعوق في فصل منفصل','مشاركة المعوق في الحياة الاجتماعية والتكيف معها','تعليم المعوق في المنزل فقط','علاج الإعاقة طبياً'], ans:1, exp:'الاندماج الاجتماعي: الوصول بالمعوق للمشاركة في الحياة الاجتماعية والتكيف معها وتحقيق إنسانيته الاجتماعية.'},
+  {q:'الاستماع التشخيصي لدى معلم التربية الخاصة يعني:', opts:['التحدث مع الطلاب بشكل مستمر','تحليل ما يسمعه من الطفل أو المحيطين به','إعطاء الطفل اختبارات سمعية','الاستماع لأغاني للأطفال'], ans:1, exp:'الاستماع التشخيصي: قدرة المعلم على تحليل ما يسمعه من الطفل أو المحيطين به لفهم حالته.'},
+  {q:'برامج الوقاية من الإعاقة تُعد ذات أهمية متميزة لأنها:', opts:['تعالج الإعاقة بعد حدوثها','تُقلل من وقوع الإعاقة مبكراً','تعوض عن برامج التأهيل','تُخصص للموهوبين فقط'], ans:1, exp:'برامج الوقاية تمثل إجراءً مبكراً يُقلل إلى حد كبير من وقوع الإعاقة ويختصر الجهود اللازمة لبرامج الرعاية والتأهيل.'},
+  {q:'الطفل المضطرب انفعالياً يُعرَّف بأنه:', opts:['طفل يفوق أداؤه زملاءه','طفل يظهر سلوكاً مؤذياً يؤثر على تحصيله وتحصيل أقرانه','طفل لا يستطيع الكلام','طفل يعاني من ضعف بصري'], ans:1, exp:'الطفل المضطرب انفعالياً: يظهر سلوكاً مؤذياً يؤثر على تحصيله الأكاديمي أو تحصيل أقرانه.'},
+  {q:'مهارة "النظرة التشخيصية" تعني أن المعلم:', opts:['يشخص الطفل طبياً','يعرف حالة الطفل من خلال ملاحظاته العملية','يجري اختبارات ذكاء للطفل','يقرأ تقارير الطفل الطبية فقط'], ans:1, exp:'النظرة التشخيصية: قدرة المعلم على معرفة حالة الطفل من خلال ملاحظاته العملية المباشرة.'},
+  {q:'الخطة التربوية الفردية تُعدّ على أساس:', opts:['المنهج العام للمدرسة','قدرة الطفل ومستوى ذكائه وخبراته','رغبة ولي الأمر فقط','تقييم الطبيب النفسي'], ans:1, exp:'الخطة التربوية الفردية تُعدّ بما يتناسب مع قدرة كل معاق ومستوى ذكائه وخبراته الاجتماعية والدراسية.'},
+  {q:'أيٌّ مما يلي يُعدّ من مهام معلم ذوي الإعاقة السمعية تحديداً؟', opts:['استخدام التعزيز الصوتي فقط','استخدام التعزيز غير السمعي وإظهار الحركات بشكل مرئي','تجنب الأنشطة الجماعية','الاعتماد على اللغة المكتوبة وحدها'], ans:1, exp:'يستخدم معلم الإعاقة السمعية التعزيز غير السمعي وإظهار الحركات والانفعالات بشكل مرئي لا صوتي.'},
+  {q:'أيٌّ من مجالات المهارات التكيفية في الإعاقة العقلية؟', opts:['مهارات الرسم والتلوين','التواصل والعناية الذاتية والحياة المنزلية','مهارات الكمبيوتر','الرياضة واللياقة البدنية'], ans:1, exp:'من مجالات المهارات التكيفية: التواصل، العناية الذاتية، الحياة المنزلية، المهارات الاجتماعية، التوجيه الذاتي، الصحة والسلامة، المهارات الأكاديمية.'},
+  {q:'اضطرابات النطق أو اللغة تشمل:', opts:['اضطراب في الطلاقة الكلامية أو تأخر لغوي','صعوبة في الحساب فقط','ضعف الذاكرة البصرية','مشكلات في الإدراك الحركي'], ans:0, exp:'اضطرابات النطق أو اللغة: اضطراب ملحوظ في النطق أو الصوت أو الطلاقة الكلامية أو تأخر لغوي أو عدم تطور اللغة.'},
+  {q:'مصطلح "العجز" (Disability) يُشير إلى:', opts:['تشوه جسدي أو مشكلة خطيرة في التعلم أو التكيف الاجتماعي','تفوق الفرد على أقرانه','مشكلة بصرية بسيطة','محدودية الوظيفة الحسية فحسب'], ans:0, exp:'العجز: يشير إلى تشوه جسدي أو مشكلة خطيرة في التعلم أو التكيف الاجتماعي نتيجة وجود الضعف.'},
+  {q:'القدرة على التكيف مهمة لمعلم التربية الخاصة لأن:', opts:['الأطفال دائماً منضبطون','المواقف الطارئة والانهيارات قد تحدث في أي وقت','المناهج لا تتغير','الأطفال يحبون الروتين الثابت دائماً'], ans:1, exp:'الأطفال ذوو الاحتياجات الخاصة قد يعانون من نوبات انهيارات واضطرابات، لذلك يجب أن يكون المعلم مرناً.'},
+  {q:'التعاطف في التعامل مع ذوي الاحتياجات الخاصة يُساعد على:', opts:['تجاهل مشكلاتهم','تعليم الطلاب تقدير أنفسهم ومعرفة المزيد عن إعاقاتهم','إعفائهم من الواجبات الدراسية','علاجهم طبياً'], ans:1, exp:'معاملة الطفل بالاحترام والحب تعمل على المساعدة في تعليم الطلاب تقدير أنفسهم ومعرفة المزيد عن إعاقاتهم.'},
+  {q:'ما الفرق بين الأصم وضعيف السمع؟', opts:['لا فرق بينهما','الأصم لا يستطيع معالجة المعلومات اللغوية حتى مع السماعات، بينما يستطيع ضعيف السمع ذلك مع السماعة','الأصم لديه بقايا سمعية أكثر','ضعيف السمع يحتاج لزراعة قوقعة دائماً'], ans:1, exp:'الأصم يعاني من عجز يعيقه عن معالجة المعلومات حتى مع السماعات، بينما ضعيف السمع لديه بقايا سمعية تُمكنه من ذلك مع السماعة.'},
+  {q:'الموهوب والمتفوق يتميز بـ:', opts:['أداء دون المتوسط في التحصيل','قدرة بارزة ومتميزة في مجال أو أكثر من الذكاء أو التفكير الإبداعي','صعوبة في التواصل مع الآخرين','ميول اجتماعية ضعيفة'], ans:1, exp:'الموهوب والمتفوق لديه قدرة بارزة ومتميزة عن أقرانه في مجال أو أكثر من الذكاء أو التفكير الإبداعي أو التحصيل أو المهارات الخاصة.'},
+  {q:'لماذا يجب على المعلم تقسيم أوقات التعلم إلى فترات؟', opts:['لتقليل عدد الدروس','لإتاحة فترات للراحة واللعب والمتعة','لتوفير وقت للمعلم','لتقليل محتوى المنهج'], ans:1, exp:'تقسيم أوقات التعلم إلى فترات بينها أوقات للراحة واللعب والمتعة أسلوب مهم في تعليم ذوي الاحتياجات الخاصة.'},
+  {q:'ما الهدف من تطبيق نظريات التنمية البشرية في التربية الخاصة؟', opts:['تقييم المعلم فقط','تأسيس التعلم لدى الأطفال ذوي الاحتياجات الخاصة','تطوير المناهج الحكومية','توجيه الموهوبين للمسابقات'], ans:1, exp:'تطبيق نظريات التنمية البشرية والبرامج التعليمية القائمة على الفهم القوي ونظرية التعلم هي أساس التعلم للأطفال ذوي الاحتياجات الخاصة.'},
+  {q:'يجب على معلم التربية الخاصة أن يعلم أن الطالب:', opts:['حالة صحية تحتاج علاجاً فقط','فرد وليس حالة صحية','عبء على المنظومة التعليمية','مختلف تماماً عن الطلاب العاديين في كل شيء'], ans:1, exp:'المعلم يجب أن يُدرك أن الطالب هو فرد وليس مجرد حالة صحية، وأن يسعى لفهمه كشخص في المقام الأول.'},
+  {q:'أيٌّ من التالي يصف سمة "البديهة" في معلم التربية الخاصة؟', opts:['سرعة تصحيح الواجبات','استشعار المشكلات الكامنة وراء سلوك الطفل','الإجابة السريعة على أسئلة الطلاب','التخطيط المسبق للدروس'], ans:1, exp:'البديهة تعني قدرة المعلم على استشعار المشكلات الكامنة وراء سلوك الطفل، إذ كثيراً ما يعجز الطفل عن التعبير بشكل صحيح.'},
+  {q:'ما الهدف من استخدام "دفتر الاتصالات" في فصل التربية الخاصة؟', opts:['تسجيل مخالفات الطلاب','التواصل بين المنزل والمدرسة والعودة','توثيق نتائج الاختبارات فقط','حفظ جداول الدروس'], ans:1, exp:'دفتر الاتصالات يُخصص لكل طفل لينتقل من المنزل إلى المدرسة والعودة، وهو جزء من مهارات التنظيم.'},
+];
+
+const essayData = [
+  {icon:'🔮', title:'التربية الخاصة — المفهوم الشامل', q:'ما المقصود بالتربية الخاصة؟ وبم تهتم بالإضافة إلى المقررات الدراسية؟', ans:'التربية الخاصة هي نمط من الخدمات والبرامج التربوية التي تتضمن تعديلات خاصة في المناهج أو الوسائل أو طرق التعليم استجابةً للحاجات الخاصة للأطفال الذين لا يستطيعون مسايرة التربية العادية. وتهتم بمكونات المنهج التربوي بمفهومه الشامل: الكتب والمراجع والوسائل التعليمية والأنشطة المدرسية وأساليب التقويم التربوية وأساليب التدريس والتوجيه والإرشاد النفسي والاجتماعي.'},
+  {icon:'🗂️', title:'الفئات التسع', q:'اذكر الفئات التسع الرئيسية في التربية الخاصة مع تعريف موجز لاثنتين منها.', ans:'الفئات التسع: 1-الموهبة والتفوق 2-الإعاقة العقلية 3-الإعاقة السمعية 4-الإعاقة البصرية 5-الإعاقة الحركية 6-الإعاقة الانفعالية 7-التوحد 8-صعوبات التعلم 9-اضطرابات النطق أو اللغة. مثال: التوحد: تظهر مظاهره قبل 36 شهراً وتشمل إخفاق في الكلام والانطواء والسلوكيات النمطية. والإعاقة العقلية: أداء عقلي دون 75 درجة مع قصور في مجالين تكيفيين أو أكثر.'},
+  {icon:'🎯', title:'أهداف التربية الخاصة الثلاثة الأولى', q:'اشرح أهمية كل من أهداف التربية الخاصة التالية: الاستقلالية، التواصل، الاندماج الاجتماعي.', ans:'1-الاستقلالية: الوصول إلى الوضعية التي تجعل الفرد قادراً على تلبية حاجياته بمفرده مع الاستغناء عن المساعدة الاجتماعية. 2-التواصل: الوصول إلى التحكم في عملية التواصل اللفظي والرمزي بما يتماشى وطبيعة العلاقة. 3-الاندماج الاجتماعي: الوصول بالشخص المعوق للمشاركة في الحياة الاجتماعية والتكيف معها وتحقيق إنسانيته الاجتماعية.'},
+  {icon:'👩‍🏫', title:'سمات معلم التربية الخاصة', q:'ما أبرز خمس سمات يجب أن يتمتع بها معلم التربية الخاصة؟ اشرح كلاً منها.', ans:'1-التنظيم: بناء بيئة منظمة بالألوان والعلامات ودفاتر الاتصالات. 2-الإبداع: تكييف الدروس لنقاط قوة كل طفل. 3-البديهة: استشعار المشكلات الكامنة وراء سلوك الطفل. 4-الهدوء: تقليل التوتر في الفصل بطبيعة هادئة. 5-القدرة على التكيف: مرونة عالية لمواجهة المواقف الطارئة والانهيارات.'},
+  {icon:'🔍', title:'المصطلحات الأربعة', q:'ما الفرق بين: الضعف، العجز، الإعاقة، الحالات الخاصة؟', ans:'الضعف (Impairment): محدودية الوظيفة كالضعف السمعي أو البصري. العجز (Disability): تشوه جسدي أو مشكلة خطيرة في التعلم نتيجة الضعف. الإعاقة (Handicap): مشكلات في التعلم أو السلوك الاجتماعي. الحالات الخاصة (Exceptionalities): المصطلح الأشمل الذي يضم كلاً من المعوقين والموهوبين معاً.'},
+  {icon:'🧩', title:'التوحد', q:'عرِّف التوحد، واذكر المظاهر الأساسية التي تظهر لدى الطفل التوحدي.', ans:'التوحد: اضطراب يظهر قبل سن 36 شهراً، أبرز مظاهره: الإخفاق في تنمية القدرة على الكلام، الانطواء والانعزال وعدم القدرة على تكوين علاقات واقعية مع الآخرين، وجود سلوكيات نمطية غير هادفة متكررة بشكل واضح.'},
+  {icon:'📚', title:'صعوبات التعلم', q:'عرِّف صعوبات التعلم، وما الذي لا تُعزى إليه؟', ans:'صعوبات التعلم: اضطرابات في عملية أو أكثر من العمليات النفسية الأساسية تتضمن فهم واستخدام اللغة المكتوبة أو المنطوقة، تبدو في اضطرابات السمع والتفكير والكلام والقراءة والتهجئة والحساب. لا تُعزى إلى الإعاقة العقلية أو السمعية أو البصرية أو غيرها من الإعاقات.'},
+  {icon:'🏅', title:'الخصائص الأخلاقية للمعلم', q:'اذكر سبعة من الخصائص الأخلاقية التي يجب أن يتمتع بها معلم التربية الخاصة.', ans:'1-القيام بواجباته بإخلاص وأمانة. 2-الدقة في العمل والصدق. 3-ألا يميز بين الطلاب على أي أساس. 4-عدم إفشاء أسرار الطلاب. 5-التعامل مع أولياء الأمور بأمانة. 6-احترام الطلاب وآرائهم ومعاملتهم بكل تقدير. 7-إبداء الاهتمام بسلوكيات الطلاب وتقويم غير الصحيح منها بالطريقة المناسبة.'},
+  {icon:'💡', title:'الخصائص الأكاديمية للمعلم', q:'ما الخصائص الأكاديمية التي يجب أن تتوفر في معلم التربية الخاصة؟', ans:'1-نظرية كافية حول المقاييس النفسية. 2-خبرة عملية في تطبيق الاختبارات. 3-القدرة على تفسير نتائج الاختبار. 4-تفسير السلوك (بيئي أم إعاقة؟). 5-مهارات التشخيص الثلاث: النظرة، الاستماع، الأسئلة التشخيصية. 6-استخدام استراتيجيات متعددة الحواس. 7-التكرار الزائد. 8-تقديم النماذج الحية والملموسة. 9-مراعاة الفروق الفردية.'},
+  {icon:'🌟', title:'أهمية الوقاية من الإعاقة', q:'لماذا تُعدّ برامج الوقاية من الإعاقة ذات أهمية متميزة في مجال التربية الخاصة؟', ans:'برامج الوقاية تُعدّ ذات أهمية متميزة لأنها تمثل إجراءً مبكراً يُقلل إلى حد كبير من وقوع الإعاقة، ويختصر الكثير من الجهود المعنوية والمادية اللازمة لبرامج الرعاية والتأهيل. فضلاً عن أن الاستجابة الفعالة لمشكلة الإعاقة يجب أن تتصف بالشمولية وألا تهتم ببعض الجوانب وتغفل أخرى.'},
+  {icon:'🔬', title:'المهارات الأكاديمية التفصيلية للمعلم', q:'كيف يتعامل معلم التربية الخاصة مع الطلاب ذوي الإعاقة السمعية في التدريس؟', ans:'يستخدم التعزيز غير السمعي وإظهار الحركات والانفعالات بشكل مرئي لا صوتي. يستخدم باقي الحواس لزيادة عدد المفردات والمعاني. يعتمد على استراتيجيات التكرار واختصار التوجيهات. يهتم بالعلاقات الاجتماعية والأنشطة الجماعية لإخراج المعاق سمعياً من العزلة إلى التفاعل. يكتب المواد بخط واضح وكبير. يصمم ألعاباً ولغوية تُتيح حرية الحركة والعمل الجماعي.'},
+  {icon:'🌍', title:'دور التطور الحديث في التربية الخاصة', q:'كيف أثّرت الثورة التكنولوجية والمعلوماتية على مجال التربية الخاصة؟', ans:'ساعدت الثورة الهائلة في المعلومات والإلكترونيات والحاسبات والاتصالات في ظهور أساليب جديدة في التعليم لذوي الاحتياجات الخاصة. كما أدت إلى ظهور الكثير من الاتجاهات التربوية الحديثة التي أحدثت تفاعلاً مع المتغيرات المعاصرة، مما أثّر على تربية الأطفال من ذوي الاحتياجات الخاصة وطوّر أساليب خدمتهم.'},
+  {icon:'🎓', title:'الخطة التربوية الفردية', q:'ما الخطة التربوية الفردية وعلاماذا تُبنى؟', ans:'الخطة التربوية الفردية هي برنامج تعليمي مُصمَّم خصيصاً لكل طفل ذي احتياج خاص بما يتناسب مع قدراته ومستوى ذكائه وخبراته الاجتماعية والدراسية. تُعدّ على أساس تقييم شامل للطفل، وتُنفَّذ بواسطة طرائق التدريس المناسبة لكل فئة من فئات التربية الخاصة بهدف تحقيق أهداف البرامج التربوية.'},
+  {icon:'🤝', title:'التعاون بين مكونات المنظومة التعليمية', q:'ما أهمية التعاون بين معلم التربية الخاصة والمعلمين الآخرين وأولياء الأمور؟', ans:'التعاون الذي يتم بين معلم الفصل والمعلمين الآخرين والإداريين وأولياء الأمر أمر جيد في تطوير بيئات التعلم الداعمة لصالح الطلاب ذوي الاحتياجات الخاصة. كما أن مشاركة المتخصصين في العلاج الطبيعي والطبي تعطي المعلم فكرة عن التعديلات المناسبة في الفصول الدراسية التي تضمن أكبر فرصة للنجاح.'},
+  {icon:'💪', title:'الهدف التأهيلي للتربية الخاصة', q:'ما المقصود بالتأهيل التربوي للمعاق كهدف من أهداف التربية الخاصة؟', ans:'التأهيل التربوي: إتاحة الفرصة أمام المعاق حسب ما تبقى لديه من قدرات لتعلم أساسيات المعرفة من كتابة وحساب وقراءة، وكل ما يتعلق بأوجه النشاط الأخرى التي تساعده على النمو والتكيف الشخصي والاجتماعي والاندماج في الحياة الاجتماعية.'},
+];
+
+const treasureData = [
+  {q:'ما المقصود بمصطلح "الحالات الخاصة" وكيف يختلف عن الإعاقة؟', ans:'الحالات الخاصة (Exceptionalities) أوسع من الإعاقة، لا يقتصر على من ينخفض أداؤهم بل يشمل أيضاً من يرتفع أداؤهم (الموهوبون والمتفوقون). بينما الإعاقة تُشير إلى مشكلات في التعلم أو السلوك الاجتماعي.'},
+  {q:'لماذا يُعدّ "الهدوء" صفةً أساسية لمعلم التربية الخاصة؟', ans:'لأن الشدة في الفصل تؤدي إلى ضغوط على الطفل، تُضخَّم في فصل التعليم الخاص. المعلم الهادئ يُقلل من مستوى التوتر، ويُنشئ بيئة آمنة تُعزز التعلم وتُساعد الطفل على التركيز.'},
+  {q:'ما العلاقة بين "الضعف" و"العجز"؟', ans:'الضعف (Impairment) هو محدودية الوظيفة كالضعف السمعي، أما العجز (Disability) فهو نتيجة الضعف، أي التشوه الجسدي أو المشكلة الخطيرة في التعلم أو التكيف التي تنشأ بسبب وجود الضعف.'},
+  {q:'كيف يُسهم التعاطف في عملية تعليم الطلاب ذوي الاحتياجات الخاصة؟', ans:'التعاطف ومعاملة الطفل بالاحترام والحب تعمل على المساعدة في تعليم الطلاب ذوي الاحتياجات الخاصة تقدير أنفسهم ومعرفة المزيد عن إعاقاتهم، مما يُعزز ثقتهم بأنفسهم وينعكس إيجابياً على تحصيلهم.'},
+  {q:'ما الفرق بين التعليم في فصول عادية مدمجة والمدارس المتخصصة؟', ans:'التربية الخاصة المعاصرة تؤكد على دمج ذوي الاحتياجات مع العاديين في فصول التعليم العام مع تقديم دعم علمي مكثف. أما تاريخياً فكانت توجد مدارس متخصصة لكل فئة على حدة (للمكفوفين، الصم، المعاقين ذهنياً).'},
+  {q:'لماذا يُعتبر التكرار مفيداً في تعليم المعاقين ذهنياً تحديداً؟', ans:'التكرار زائداً على الحد اللازم للتعلم مفيد للمعاقين ذهنياً لأنه يُساعدهم على ترسيخ المعلومات والمهارات نظراً لصعوبات الحفظ والاستيعاب التي يعانون منها. ويختلف ذلك عن الطلاب الأسوياء الذين لا يحتاجون إلى هذا التكرار المكثف.'},
+  {q:'كيف يتعامل معلم التربية الخاصة مع حالات الصرع والتشنجات في الفصل؟', ans:'المعلم يجب أن يكون قادراً على اتخاذ الاحتياطات اللازمة والتعامل مع حالات الصرع والتشنجات أثناء عملية التدريس، وهذا يُعدّ من الخصائص الأكاديمية الضرورية له كمعلم للتربية الخاصة.'},
+  {q:'ما المقصود بـ"البديهة" كسمة لمعلم التربية الخاصة؟', ans:'البديهة تعني قدرة المعلم على استشعار المشكلات الكامنة وراء سلوك الطفل. بعض الأطفال ذوي الاحتياجات الخاصة قد يجدون صعوبة في التعبير بشكل صحيح عما يشعرون به بسبب مستوى مهارة الاتصال لديهم.'},
+  {q:'ما دور "الخطة التربوية الفردية" في تحقيق أهداف التربية الخاصة؟', ans:'الخطة التربوية الفردية أداة أساسية تُساعد في تنفيذ وتحقيق أهداف البرامج التربوية لكل فئة من فئات التربية الخاصة. تُصمَّم خصيصاً لكل طفل وتُبنى على أساس قدراته واستعداداته ومستوى ذكائه.'},
+  {q:'لماذا يستخدم معلم التربية الخاصة استراتيجيات متعددة الحواس؟', ans:'لأن ما لا تُدركه حاسة قد تُدركه حاسة أخرى. المعاقون يعانون من قصور في بعض الحواس، لذا فإن استخدام استراتيجيات تعتمد على مختلف الحواس يُتيح لهم التعلم عبر قنوات بديلة وتعويض ما يفتقدونه.'},
+  {q:'ما أهمية "نمذجة القدرة على التكيف" من قِبل المعلم مع ذوي الاحتياجات الخاصة؟', ans:'مهمة جداً لأن الأطفال ذوي الاحتياجات الخاصة يحتاجون إلى تعلم كيفية التكيف مع محيطهم بناءً على إعاقتهم. المعلم الذي يُوضح هذا بشكل فعال يُعلّم الطفل كيفية القيام بذلك في المواقف المختلفة.'},
+  {q:'ما أهمية ترتيب غرفة الصف لذوي الإعاقة الحركية؟', ans:'ترتيب الغرفة بحيث يمكن للجميع التحرك بسهولة أمر ضروري للمعاقين حركياً، وكذلك تصميم أنشطة تقدم بدائل للتعلم الحركي الذي يتطلب مهارات حركية دقيقة، مما يُتيح لهم المشاركة الفعلية في التعلم.'},
+  {q:'ما المقصود بـ"الأسئلة التشخيصية" كمهارة للمعلم؟', ans:'الأسئلة التشخيصية هي قدرة المعلم على اختيار الأسئلة المناسبة التي يوجهها للطفل أو الوالدين بحيث تُفيده في عملية التشخيص، وهي أحد عناصر مهارات التشخيص الثلاث إلى جانب النظرة التشخيصية والاستماع التشخيصي.'},
+  {q:'لماذا يُعدّ الصبر من أهم سمات معلم التربية الخاصة؟', ans:'الصبر سمة تميز المعلم بشكل عام ومعلم التربية الخاصة بشكل خاص، نظراً للفئة التي يتعامل معها والتحديات الكبيرة التي تواجهها. الصبر يسمح للمعلم بالتقرب من الطفل ومساعدته على تخطي العقبات الدراسية.'},
+  {q:'ما الهدف الاجتماعي الأشمل للتربية الخاصة من منظور إنساني؟', ans:'التربية الخاصة تسعى إلى تأكيد كرامة الفرد المعاق وتوفير الفرص المناسبة لتنمية قدراته حتى يستطيع المساهمة في نهضة الأمة، وتحقيق اندماجه الكامل في الحياة الاجتماعية كعضو فاعل له حقوق وعليه واجبات.'},
+];
+
+let answeredMCQ = new Set();
+
+function buildQuestions() {
+  // MCQ
+  const mcqContainer = document.getElementById('q-mcq');
+  mcqData.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'mcq-card';
+    card.id = 'mcq-' + i;
+    card.innerHTML = `
+      <div class="q-number">سؤال ${i+1} من ${mcqData.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-options">
+        ${q.opts.map((o, oi) => `<button class="q-option" onclick="answerMCQ(${i},${oi})">${o}</button>`).join('')}
+      </div>
+      <div class="q-feedback" id="fb-${i}"></div>
+    `;
+    mcqContainer.appendChild(card);
+  });
+  // Essay
+  const essayContainer = document.getElementById('q-essay');
+  const grid = document.createElement('div');
+  grid.className = 'flip-cards-grid';
+  essayData.forEach((e, i) => {
+    const card = document.createElement('div');
+    card.className = 'flip-card';
+    card.onclick = () => { card.classList.toggle('flipped'); addXP(5, '📖 مراجعة سؤال!'); };
+    card.innerHTML = `
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="challenge-icon">${e.icon}</div>
+          <div class="challenge-title">${e.title}</div>
+          <div class="challenge-q">${e.q}</div>
+          <div class="flip-hint">📲 انقر لإظهار الإجابة</div>
+        </div>
+        <div class="flip-back">
+          <div class="answer-label">✨ الإجابة النموذجية</div>
+          <div class="answer-text">${e.ans}</div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  essayContainer.appendChild(grid);
+  // Treasure
+  const tContainer = document.getElementById('q-treasure');
+  const tGrid = document.createElement('div');
+  tGrid.className = 'treasure-grid';
+  treasureData.forEach((t, i) => {
+    const box = document.createElement('div');
+    box.className = 'treasure-box';
+    box.innerHTML = `
+      <div class="treasure-q">💰 ${i+1}. ${t.q}</div>
+      <button class="treasure-reveal-btn" onclick="revealTreasure(this, ${i})">🔓 افتح صندوق الكنز</button>
+      <div class="treasure-answer" id="ta-${i}">${t.ans}</div>
+    `;
+    tGrid.appendChild(box);
+  });
+  tContainer.appendChild(tGrid);
+}
+
+function answerMCQ(qi, oi) {
+  if(answeredMCQ.has(qi)) return;
+  answeredMCQ.add(qi);
+  totalAnswered++;
+  document.getElementById('qs-total').textContent = totalAnswered;
+  const card = document.getElementById('mcq-' + qi);
+  const opts = card.querySelectorAll('.q-option');
+  opts.forEach((o, i) => {
+    o.disabled = true;
+    if(i === mcqData[qi].ans) o.classList.add('correct-ans');
+    else if(i === oi && i !== mcqData[qi].ans) o.classList.add('wrong-ans');
+  });
+  const fb = document.getElementById('fb-' + qi);
+  if(oi === mcqData[qi].ans) {
+    correctAnswers++;
+    document.getElementById('qs-correct').textContent = correctAnswers;
+    fb.className = 'q-feedback ok show'; fb.textContent = '✅ إجابة صحيحة! ' + mcqData[qi].exp;
+    addXP(15, '🎯 إجابة صحيحة!');
+    card.classList.add('correct');
+  } else {
+    fb.className = 'q-feedback no show'; fb.textContent = '❌ غير صحيح. ' + mcqData[qi].exp;
+    addXP(3, '💪 حاول مجدداً!');
+    card.classList.add('wrong');
+  }
+}
+
+function revealTreasure(btn, i) {
+  btn.style.display = 'none';
+  const ans = document.getElementById('ta-' + i);
+  ans.classList.add('show');
+  addXP(8, '💰 كنز مكتشف!');
+}
+
+function showQSection(type) {
+  document.querySelectorAll('.q-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.q-tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('q-' + type).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ============================================================
+// COMPLETION
+// ============================================================
+function showCompletion() {
+  addXP(50, '🏆 أتممت التحدي!');
+  document.getElementById('final-xp').textContent = xp;
+  document.getElementById('final-correct').textContent = correctAnswers;
+  document.getElementById('final-level').textContent = level;
+  document.getElementById('completion-screen').classList.add('show');
+  launchConfetti();
+}
+
+function launchConfetti() {
+  const colors = ['#6C3EB8','#FFD700','#00D4AA','#FF6B35','#E91E63','#3F51B5'];
+  for(let i=0; i<80; i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      const size = Math.random()*10+5;
+      c.style.cssText = `width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>0.5?'50%':'2px'};left:${Math.random()*100}%;top:-20px;position:fixed;z-index:1001;animation:fall ${1.5+Math.random()*2}s ease-in forwards`;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }, i*50);
+  }
+}
+
+const style = document.createElement('style');
+style.textContent = '@keyframes fall { to { top: 110%; transform: rotate(360deg); opacity: 0; } }';
+document.head.appendChild(style);
+</script>
+</body>
+</html>
